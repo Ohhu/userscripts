@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         Folo - 发送到 Memos
 // @namespace    Folo
-// @version      1.4.0
+// @version      1.4.1
 // @description  在 Folo 图片和文章页添加按钮发送到 Memos，并增强文章复制标题为标题正文一并复制
 // @author       vsiu
-// @license      GPL-3.0-or-later
+// @license      GPL-3.0
 // @match        https://app.folo.is/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
@@ -12,30 +12,6 @@
 // @connect      *
 // @run-at       document-idle
 // ==/UserScript==
-
-/*
- * Folo - 发送到 Memos
- * Copyright (C) 2026 vsiu
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <https://www.gnu.org/licenses/>.
- *
- * SPDX-License-Identifier: GPL-3.0-or-later
- */
-
-/*
- * 收录版：保留原作者标识（@author / @name / @namespace），仅调整许可与版权块。
- */
 
 (function () {
     'use strict';
