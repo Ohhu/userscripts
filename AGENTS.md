@@ -25,6 +25,7 @@
 - 新增脚本的 `@match` 域名增减时，必须同步复核 `@namespace`。
 - `@namespace` 只是脚本标识的一半，`@name` 与它共同构成唯一键：同一站点可以有多个脚本共用 `pan.baidu.com`，只要 `@name` 不重复；两者任一变化都会被管理器视为新脚本。
 - 新增脚本的 `==/UserScript==` 之后紧跟版权块：`Copyright (C) <年份> Ohhu`、GPL 的「either version 3 or later」授权语句、`SPDX-License-Identifier: GPL-3.0-or-later`。
+- 例外：`folo-send-to-memos` 收录前已在脚本管理器中安装（原作者 vsiu），沿用原 `@author`（`vsiu`）、`@name`（`Folo - 发送到 Memos`）与 `@namespace`（`Folo`），避免标识变化导致重复安装；版权块记原作者，`@license` 与 `@version` 按本仓库规则处理。
 
 版本号规则：
 
@@ -58,6 +59,8 @@
 ├── LICENSE
 ├── baidu-batch-unzip/
 │   └── baidu-batch-unzip.user.js
-└── discourse-copy-raw/
-    └── discourse-copy-raw.user.js
+├── discourse-copy-raw/
+│   └── discourse-copy-raw.user.js
+└── folo-send-to-memos/
+    └── folo-send-to-memos.user.js
 ```
