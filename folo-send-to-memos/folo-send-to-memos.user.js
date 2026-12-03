@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Folo - 发送到 Memos
 // @namespace    Folo
-// @version      1.3.4
+// @version      1.4.0
 // @description  在 Folo 图片和文章页添加按钮发送到 Memos，并增强文章复制标题为标题正文一并复制
 // @author       vsiu
 // @license      GPL-3.0-or-later
@@ -103,8 +103,8 @@
             m.innerHTML = '<div class="fmcfg-title">Memos 配置</div>'
                 + '<div class="fmcfg-field"><label class="fmcfg-label">实例地址</label>'
                 + '<input class="fmcfg-input" data-key="host" type="url" placeholder="https://memos.example.com"></div>'
-                + '<div class="fmcfg-field"><label class="fmcfg-label">Access Token</label>'
-                + '<input class="fmcfg-input" data-key="token" type="password" placeholder="输入 Token"></div>'
+                + '<div class="fmcfg-field"><label class="fmcfg-label">访问令牌</label>'
+                + '<input class="fmcfg-input" data-key="token" type="password" placeholder="以 memos_pat_ 开头"></div>'
                 + '<div class="fmcfg-actions"><button class="fmcfg-cancel" type="button">取消</button>'
                 + '<button class="fmcfg-confirm" type="button">确认</button></div>';
             const hI = m.querySelector('[data-key="host"]');
@@ -158,21 +158,33 @@
 
     /* ── api ── */
 
+    // 26.10 起 REST 路由不再带 v1（/api/memos）。CreateMemo 的请求体就是 Memo 消息本身，
+    // 创建时 state 被忽略（新建恒为 NORMAL），因此只提交 content 与 visibility。
+    const MEMO_PATH = '/api/memos';
+
+    function memosFailureText(status) {
+        if (status === 401) return '令牌无效或已过期，请在「设置 → 访问令牌」重新创建';
+        if (status === 404 || status === 405 || status === 410) return '未找到 Memos 接口（' + MEMO_PATH + '），请确认实例为 26.10 或更高版本';
+        return '发布到 Memos 失败（HTTP ' + status + '）';
+    }
+
     function sendToMemos(content) {
         return getConfig().then(cfg => {
             if (!cfg) throw new Error('未配置');
             return new Promise((resolve, reject) => {
                 GM_xmlhttpRequest({
                     method: 'POST',
-                    url: `${cfg.host}/api/v1/memos`,
-                    headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
-                    data: JSON.stringify({ content, visibility: 'PRIVATE', state: 'NORMAL' }),
+                    url: `${cfg.host}${MEMO_PATH}`,
+                    timeout: 15000,
+                    headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+                    data: JSON.stringify({ content, visibility: 'PRIVATE' }),
                     onload(r) {
                         if (r.status >= 200 && r.status < 300) {
                             try { resolve(JSON.parse(r.responseText)); } catch { resolve(null); }
-                        } else reject(new Error(`HTTP ${r.status}`));
+                        } else reject(new Error(memosFailureText(r.status)));
                     },
-                    onerror: reject,
+                    ontimeout() { reject(new Error('连接 Memos 超时，请检查实例地址或网络')); },
+                    onerror() { reject(new Error('无法连接 Memos，请检查实例地址、HTTPS 或网络')); },
                 });
             });
         });
