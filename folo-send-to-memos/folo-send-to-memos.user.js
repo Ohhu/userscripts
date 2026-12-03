@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Folo - 发送到 Memos
 // @namespace    Folo
-// @version      1.4.1
+// @version      1.4.2
 // @description  在 Folo 图片和文章页添加按钮发送到 Memos，并增强文章复制标题为标题正文一并复制
-// @author       vsiu
+// @author       Ohhu
 // @license      GPL-3.0
 // @match        https://app.folo.is/*
 // @grant        GM_xmlhttpRequest
